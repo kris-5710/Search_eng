@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1240" width="760" height="1240">
+  <defs>
+    <linearGradient id="coast-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222932"/>
+      <stop offset="65%" stop-color="#35404D"/>
+      <stop offset="100%" stop-color="#53606E"/>
+    </linearGradient>
+    <linearGradient id="atlantic-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B3540"/>
+      <stop offset="45%" stop-color="#192028"/>
+      <stop offset="100%" stop-color="#0E1217"/>
+    </linearGradient>
+    <linearGradient id="basalt-rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2A2D33"/>
+      <stop offset="55%" stop-color="#181A1E"/>
+      <stop offset="100%" stop-color="#0F1013"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="620" fill="url(#coast-sky)"/>
+  <rect x="0" y="615" width="760" height="625" fill="url(#atlantic-sea)"/>
+  <!-- Distant mist layer -->
+  <rect x="0" y="575" width="760" height="75" fill="#7D8B99" opacity="0.22"/>
+  <!-- Towering hexagonal basalt sea stacks -->
+  <polygon points="180,820 220,250 325,215 395,280 420,820" fill="url(#basalt-rock)"/>
+  <polygon points="220,250 325,215 318,820 198,820" fill="#25282E" opacity="0.72"/>
+  <polygon points="465,830 495,380 570,355 620,415 640,830" fill="url(#basalt-rock)"/>
+  <!-- Columnar basalt striation highlights -->
+  <g stroke="#494E57" stroke-width="2" opacity="0.55">
+    <line x1="255" y1="245" x2="245" y2="815"/>
+    <line x1="295" y1="230" x2="290" y2="815"/>
+    <line x1="355" y1="265" x2="365" y2="815"/>
+    <line x1="535" y1="375" x2="532" y2="825"/>
+    <line x1="580" y1="390" x2="588" y2="825"/>
+  </g>
+  <!-- Atlantic surf foam lines -->
+  <path d="M0 825 Q180 805 380 828 T760 818" fill="none" stroke="#C5CFD6" stroke-width="4" opacity="0.48"/>
+  <path d="M0 910 Q220 885 450 915 T760 900" fill="none" stroke="#9AA6B0" stroke-width="2.5" opacity="0.35"/>
+  <path d="M0 1030 Q260 1005 500 1038 T760 1020" fill="none" stroke="#7A8691" stroke-width="2" opacity="0.28"/>
+</svg>

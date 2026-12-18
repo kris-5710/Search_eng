@@ -1,0 +1,103 @@
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# Node.js & Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Databases & Local Runtime Data
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/db/*
+!data/db/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+
+# Local Datasets
+data/datasets/*
+!data/datasets/.gitkeep
+*.parquet
+*.arrow
+*.jsonl
+*.tsv
+*.csv
+
+# AI Model Weights & Artifacts
+data/models/*
+!data/models/.gitkeep
+*.onnx
+*.onnx.data
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.gguf
+*.tflite
+*.h5
+*.pb
+*.faiss
+*.ann
+*.hnsw
+
+# Logs & Temporary Files
+*.log
+logs/
+tmp/
+temp/

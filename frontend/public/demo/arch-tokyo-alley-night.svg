@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1160" width="800" height="1160">
+  <defs>
+    <linearGradient id="tokyo-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111520"/>
+      <stop offset="60%" stop-color="#1A202E"/>
+      <stop offset="100%" stop-color="#222530"/>
+    </linearGradient>
+    <linearGradient id="wet-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181B22"/>
+      <stop offset="100%" stop-color="#0D0E12"/>
+    </linearGradient>
+    <radialGradient id="lantern-glow-1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#F6A65B" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F6A65B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lantern-glow-2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#E06D53" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#E06D53" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1160" fill="url(#tokyo-sky)"/>
+  <!-- Left & right wooden facades in perspective -->
+  <polygon points="0,0 290,180 290,820 0,980" fill="#14161C"/>
+  <polygon points="800,0 510,180 510,820 800,980" fill="#16181E"/>
+  <!-- Architectural eaves -->
+  <polygon points="0,240 315,310 315,345 0,295" fill="#1E2028"/>
+  <polygon points="800,220 485,305 485,340 800,275" fill="#1E2028"/>
+  <!-- Warm glowing shoji windows -->
+  <polygon points="60,460 220,445 220,730 60,770" fill="#2A211B"/>
+  <polygon points="75,478 205,466 205,600 75,620" fill="#D99252" opacity="0.28"/>
+  <polygon points="585,435 735,448 735,760 585,720" fill="#261F1B"/>
+  <polygon points="600,455 720,466 720,595 600,575" fill="#D99252" opacity="0.22"/>
+  <!-- Wet asphalt alley -->
+  <polygon points="290,820 510,820 800,1160 0,1160" fill="url(#wet-road)"/>
+  <!-- Soft lantern reflections on wet street -->
+  <ellipse cx="265" cy="940" rx="52" ry="110" fill="url(#lantern-glow-1)" opacity="0.5"/>
+  <ellipse cx="535" cy="960" rx="46" ry="105" fill="url(#lantern-glow-2)" opacity="0.45"/>
+  <!-- Glowing paper lanterns -->
+  <circle cx="245" cy="400" r="95" fill="url(#lantern-glow-1)"/>
+  <rect x="225" y="365" width="40" height="62" rx="18" fill="#F2AE66"/>
+  <line x1="227" y1="384" x2="263" y2="384" stroke="#A65A2A" stroke-width="1.5"/>
+  <line x1="227" y1="406" x2="263" y2="406" stroke="#A65A2A" stroke-width="1.5"/>
+  <circle cx="540" cy="415" r="85" fill="url(#lantern-glow-2)"/>
+  <rect x="522" y="384" width="36" height="56" rx="16" fill="#E3775B"/>
+  <!-- Subtle rain streaks -->
+  <g stroke="#92949B" stroke-opacity="0.16" stroke-width="1">
+    <line x1="160" y1="120" x2="148" y2="210"/>
+    <line x1="410" y1="260" x2="398" y2="355"/>
+    <line x1="620" y1="150" x2="608" y2="245"/>
+    <line x1="340" y1="680" x2="328" y2="775"/>
+  </g>
+</svg>

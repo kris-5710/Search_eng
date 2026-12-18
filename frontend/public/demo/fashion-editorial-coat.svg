@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120">
+  <defs>
+    <linearGradient id="bg-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222429"/>
+      <stop offset="55%" stop-color="#191A1E"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="arch-light" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#3E3B36"/>
+      <stop offset="60%" stop-color="#29282B"/>
+      <stop offset="100%" stop-color="#18191C"/>
+    </linearGradient>
+    <linearGradient id="coat-body" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#353840"/>
+      <stop offset="50%" stop-color="#23252B"/>
+      <stop offset="100%" stop-color="#141519"/>
+    </linearGradient>
+    <linearGradient id="coat-lapel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A4E58"/>
+      <stop offset="100%" stop-color="#2A2C33"/>
+    </linearGradient>
+    <radialGradient id="floor-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#0A0B0D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0A0B0D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1120" fill="url(#bg-wall)"/>
+  <!-- Architectural sunlit arch backdrop -->
+  <path d="M130 980 V380 C130 200 250 110 400 110 C550 110 670 200 670 380 V980 Z" fill="url(#arch-light)" opacity="0.72"/>
+  <path d="M180 980 V395 C180 245 275 165 400 165 C525 165 620 245 620 395 V980 Z" fill="#17181C" opacity="0.65"/>
+  <!-- Diagonal daylight shaft -->
+  <polygon points="100,0 440,0 740,1120 360,1120" fill="#E8DFD1" opacity="0.045"/>
+  <!-- Concrete floor horizon -->
+  <rect x="0" y="945" width="800" height="175" fill="#141518"/>
+  <line x1="0" y1="945" x2="800" y2="945" stroke="#303136" stroke-width="1.5"/>
+  <ellipse cx="405" cy="968" rx="170" ry="26" fill="url(#floor-shadow)"/>
+  <!-- Minimalist editorial silhouette in tailored trench -->
+  <circle cx="400" cy="245" r="34" fill="#D2C2B0" opacity="0.86"/>
+  <path d="M366 238 C368 205 432 205 434 238 C425 224 375 224 366 238 Z" fill="#1B1C20"/>
+  <!-- Neck & turtleneck -->
+  <rect x="386" y="274" width="28" height="32" rx="8" fill="#18191D"/>
+  <!-- Tailored shoulders & trench body -->
+  <path d="M312 318 C328 296 368 292 400 292 C432 292 472 296 488 318 L525 560 L495 572 L475 435 L504 920 L398 928 L296 916 L325 435 L305 572 L275 560 Z" fill="url(#coat-body)"/>
+  <!-- Coat lapels & belt detail -->
+  <polygon points="365,296 400,425 344,412" fill="url(#coat-lapel)"/>
+  <polygon points="435,296 400,425 456,412" fill="url(#coat-lapel)"/>
+  <line x1="400" y1="425" x2="400" y2="926" stroke="#101114" stroke-width="2.5"/>
+  <rect x="330" y="510" width="140" height="16" rx="4" fill="#1B1D22" stroke="#454852" stroke-width="1"/>
+  <rect x="390" y="507" width="20" height="22" rx="3" fill="#2A2C33" stroke="#686C78" stroke-width="1.2"/>
+  <!-- Subtle tailored trouser hem & boots -->
+  <rect x="352" y="918" width="28" height="44" rx="6" fill="#121316"/>
+  <rect x="418" y="918" width="28" height="44" rx="6" fill="#121316"/>
+</svg>

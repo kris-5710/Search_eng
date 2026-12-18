@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860">
+  <defs>
+    <linearGradient id="lib-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1814"/>
+      <stop offset="100%" stop-color="#130F0D"/>
+    </linearGradient>
+    <radialGradient id="lamp-cone" cx="0.5" cy="0.2" r="0.7">
+      <stop offset="0%" stop-color="#F2C27A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F2C27A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="860" fill="url(#lib-wall)"/>
+  <!-- Floor-to-ceiling walnut shelving grid -->
+  <g stroke="#4E3524" stroke-width="8">
+    <line x1="90" y1="80" x2="1110" y2="80"/>
+    <line x1="90" y1="230" x2="1110" y2="230"/>
+    <line x1="90" y1="380" x2="1110" y2="380"/>
+    <line x1="90" y1="530" x2="1110" y2="530"/>
+    <line x1="90" y1="80" x2="90" y2="690"/>
+    <line x1="430" y1="80" x2="430" y2="690"/>
+    <line x1="770" y1="80" x2="770" y2="690"/>
+    <line x1="1110" y1="80" x2="1110" y2="690"/>
+  </g>
+  <!-- Curated muted book spines -->
+  <g opacity="0.88">
+    <rect x="115" y="120" width="22" height="106" fill="#5A4636"/>
+    <rect x="142" y="132" width="18" height="94" fill="#7D6B5D"/>
+    <rect x="166" y="114" width="26" height="112" fill="#3B3D42"/>
+    <rect x="198" y="128" width="20" height="98" fill="#8C6245"/>
+    <rect x="460" y="125" width="24" height="101" fill="#464A4F"/>
+    <rect x="490" y="118" width="28" height="108" fill="#70543E"/>
+    <rect x="524" y="135" width="19" height="91" fill="#9E8B78"/>
+    <rect x="810" y="270" width="24" height="106" fill="#684B37"/>
+    <rect x="840" y="280" width="20" height="96" fill="#3E4744"/>
+    <rect x="866" y="264" width="28" height="112" fill="#9C8168"/>
+    <rect x="122" y="275" width="26" height="101" fill="#4D5258"/>
+    <rect x="154" y="265" width="22" height="111" fill="#86694E"/>
+    <rect x="470" y="422" width="26" height="104" fill="#695342"/>
+    <rect x="502" y="432" width="20" height="94" fill="#41454A"/>
+  </g>
+  <!-- Floor -->
+  <rect x="0" y="688" width="1200" height="172" fill="#171310"/>
+  <!-- Mid-century walnut desk & brass dome lamp -->
+  <rect x="330" y="592" width="540" height="18" rx="4" fill="#5E402B"/>
+  <rect x="370" y="610" width="14" height="145" fill="#432C1D"/>
+  <rect x="816" y="610" width="14" height="145" fill="#432C1D"/>
+  <ellipse cx="620" cy="590" rx="280" ry="220" fill="url(#lamp-cone)"/>
+  <rect x="702" y="582" width="54" height="10" rx="3" fill="#B88E4A"/>
+  <line x1="729" y1="582" x2="729" y2="486" stroke="#B88E4A" stroke-width="5"/>
+  <path d="M685 486 C685 446 773 446 773 486 Z" fill="#C99E58"/>
+  <!-- Leather reading chair -->
+  <path d="M430 560 C430 520 550 520 550 560 L565 655 L415 655 Z" fill="#3B291E"/>
+  <rect x="405" y="646" width="170" height="32" rx="10" fill="#4D3527"/>
+  <rect x="424" y="678" width="10" height="76" fill="#2A1D15"/>
+  <rect x="546" y="678" width="10" height="76" fill="#2A1D15"/>
+</svg>

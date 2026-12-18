@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+  <defs>
+    <radialGradient id="fern-bg" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#1E3327"/>
+      <stop offset="55%" stop-color="#111C16"/>
+      <stop offset="100%" stop-color="#0B110E"/>
+    </radialGradient>
+    <linearGradient id="frond-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B8A6B"/>
+      <stop offset="100%" stop-color="#223D2D"/>
+    </linearGradient>
+    <linearGradient id="frond-deep" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#355D45"/>
+      <stop offset="100%" stop-color="#15261C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1040" fill="url(#fern-bg)"/>
+  <!-- Background soft botanical frond -->
+  <path d="M560 980 C510 730 535 430 660 140" fill="none" stroke="#1E3728" stroke-width="6" stroke-linecap="round"/>
+  <g fill="url(#frond-deep)" opacity="0.65">
+    <path d="M525 760 C430 715 390 665 445 645 C500 660 530 710 525 760 Z"/>
+    <path d="M532 660 C425 615 385 560 448 542 C505 558 538 612 532 660 Z"/>
+    <path d="M546 555 C445 510 410 455 472 440 C524 456 555 510 546 555 Z"/>
+    <path d="M568 450 C475 408 446 358 502 344 C548 360 576 410 568 450 Z"/>
+    <path d="M598 345 C520 308 496 266 544 256 C582 268 606 310 598 345 Z"/>
+  </g>
+  <!-- Primary hero fern stem -->
+  <path d="M235 1020 C260 760 320 450 470 110" fill="none" stroke="#6E9E7E" stroke-width="5" stroke-linecap="round"/>
+  <!-- Left leaflets -->
+  <g fill="url(#frond-light)">
+    <path d="M250 860 C130 825 85 750 155 725 C215 745 255 805 250 860 Z"/>
+    <path d="M268 745 C142 700 100 622 175 598 C235 618 275 685 268 745 Z"/>
+    <path d="M292 628 C168 580 132 505 205 484 C264 504 302 572 292 628 Z"/>
+    <path d="M322 514 C206 468 178 398 246 382 C298 400 330 464 322 514 Z"/>
+    <path d="M358 404 C256 364 234 302 294 290 C340 306 366 360 358 404 Z"/>
+    <path d="M398 302 C314 268 298 218 348 210 C384 222 406 266 398 302 Z"/>
+    <path d="M438 210 C376 184 364 146 404 140 C432 150 444 182 438 210 Z"/>
+  </g>
+  <!-- Right leaflets -->
+  <g fill="url(#frond-deep)">
+    <path d="M256 835 C378 825 455 770 412 726 C355 728 288 776 256 835 Z"/>
+    <path d="M275 720 C398 708 475 650 428 608 C372 612 308 662 275 720 Z"/>
+    <path d="M300 602 C418 590 488 534 442 496 C390 500 330 548 300 602 Z"/>
+    <path d="M330 490 C442 478 504 426 460 392 C412 396 358 440 330 490 Z"/>
+    <path d="M366 384 C464 374 516 328 476 298 C434 302 390 340 366 384 Z"/>
+    <path d="M406 284 C486 276 526 238 494 214 C460 218 424 248 406 284 Z"/>
+  </g>
+  <!-- Dew droplets -->
+  <circle cx="195" cy="645" r="5" fill="#C8E6D2" opacity="0.65"/>
+  <circle cx="348" cy="436" r="4" fill="#C8E6D2" opacity="0.55"/>
+  <circle cx="235" cy="542" r="3.5" fill="#C8E6D2" opacity="0.5"/>
+</svg>
