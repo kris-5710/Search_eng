@@ -37,6 +37,8 @@ export function DiscoveryWorkspace() {
   const [activeSection, setActiveSection] = useState<NavSection>("discover");
   const [activeCategory, setActiveCategory] = useState<DiscoveryCategory>("All");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [offset, setOffset] = useState(0);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [uploadedPreview, setUploadedPreview] =
@@ -47,11 +49,27 @@ export function DiscoveryWorkspace() {
   const { savedIds, toggleSave } = useSavedItems();
 
   useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [query]);
+
+  useEffect(() => {
     const controller = new AbortController();
 
     async function loadFeed() {
       try {
-        const data = await fetchDiscoveryFeed(controller.signal);
+        const data = await fetchDiscoveryFeed({
+          query: debouncedQuery,
+          category: activeCategory,
+          limit: 50,
+          offset,
+          signal: controller.signal,
+        });
 
         setItems(data.items);
         setFeedError(null);
@@ -60,11 +78,13 @@ export function DiscoveryWorkspace() {
           return;
         }
 
-        setFeedError(
-          error instanceof Error
-            ? error.message
-            : "Unable to load discoveries."
-        );
+        if (!controller.signal.aborted) {
+          setFeedError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load discoveries."
+          );
+        }
       } finally {
         if (!controller.signal.aborted) {
           setIsLoading(false);
@@ -77,7 +97,7 @@ export function DiscoveryWorkspace() {
     return () => {
       controller.abort();
     };
-  }, [feedRetryCount]);
+  }, [debouncedQuery, activeCategory, offset, feedRetryCount]);
 
   useEffect(() => {
     return () => {
@@ -92,16 +112,18 @@ export function DiscoveryWorkspace() {
     [items, selectedItemId]
   );
 
-  const filteredItems = useMemo(
-    () =>
-      filterDiscoveryItems(items, {
+  const filteredItems = useMemo(() => {
+    if (activeSection === "saved") {
+      return filterDiscoveryItems(items, {
         query,
         category: activeCategory,
-        onlySaved: activeSection === "saved",
+        onlySaved: true,
         savedIds,
-      }),
-    [items, query, activeCategory, activeSection, savedIds]
-  );
+      });
+    }
+
+    return items;
+  }, [items, query, activeCategory, activeSection, savedIds]);
 
   const relatedItems = useMemo(
     () => (selectedItem ? getRelatedItems(selectedItem, items, 8) : []),
@@ -116,6 +138,9 @@ export function DiscoveryWorkspace() {
   const handleSelectRecentSearch = (term: string) => {
     setActiveSection("discover");
     setSelectedItemId(null);
+    setOffset(0);
+    setIsLoading(true);
+    setFeedError(null);
     setQuery(term);
   };
 
@@ -152,6 +177,9 @@ export function DiscoveryWorkspace() {
   };
 
   const handleResetFilters = () => {
+    setOffset(0);
+    setIsLoading(true);
+    setFeedError(null);
     setQuery("");
     setActiveCategory("All");
     if (activeSection === "saved") {
@@ -191,7 +219,12 @@ export function DiscoveryWorkspace() {
             savedCount={savedIds.size}
             uploadedPreview={uploadedPreview}
             searchInputRef={searchInputRef}
-            onQueryChange={setQuery}
+            onQueryChange={(value) => {
+              setOffset(0);
+              setIsLoading(true);
+              setFeedError(null);
+              setQuery(value);
+            }}
             onSubmitSearch={() => setSelectedItemId(null)}
             onSelectImageFile={handleSelectImageFile}
             onClearImage={handleClearImage}
@@ -200,7 +233,12 @@ export function DiscoveryWorkspace() {
 
           <CategoryFilters
             activeCategory={activeCategory}
-            onSelectCategory={setActiveCategory}
+            onSelectCategory={(category) => {
+              setOffset(0);
+              setIsLoading(true);
+              setFeedError(null);
+              setActiveCategory(category);
+            }}
           />
 
           {sectionNote ? (
