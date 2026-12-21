@@ -7,10 +7,10 @@ import { MasonryFeed } from "@/components/feed/MasonryFeed";
 import { AppShell } from "@/components/layout/AppShell";
 import { Header } from "@/components/layout/Header";
 import {
-  DEMO_ITEMS,
   filterDiscoveryItems,
   getRelatedItems,
 } from "@/lib/demo-data";
+import { fetchDiscoveryFeed } from "@/lib/api";
 import { useSavedItems } from "@/lib/saved-store";
 import {
   DiscoveryCategory,
@@ -30,6 +30,10 @@ const SECTION_NOTES: Partial<Record<NavSection, string>> = {
 };
 
 export function DiscoveryWorkspace() {
+  const [items, setItems] = useState<DiscoveryItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [feedError, setFeedError] = useState<string | null>(null);
+  const [feedRetryCount, setFeedRetryCount] = useState(0);
   const [activeSection, setActiveSection] = useState<NavSection>("discover");
   const [activeCategory, setActiveCategory] = useState<DiscoveryCategory>("All");
   const [query, setQuery] = useState("");
@@ -43,6 +47,39 @@ export function DiscoveryWorkspace() {
   const { savedIds, toggleSave } = useSavedItems();
 
   useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadFeed() {
+      try {
+        const data = await fetchDiscoveryFeed(controller.signal);
+
+        setItems(data.items);
+        setFeedError(null);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        setFeedError(
+          error instanceof Error
+            ? error.message
+            : "Unable to load discoveries."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadFeed();
+
+    return () => {
+      controller.abort();
+    };
+  }, [feedRetryCount]);
+
+  useEffect(() => {
     return () => {
       if (previewUrlRef.current) {
         URL.revokeObjectURL(previewUrlRef.current);
@@ -51,24 +88,24 @@ export function DiscoveryWorkspace() {
   }, []);
 
   const selectedItem = useMemo(
-    () => DEMO_ITEMS.find((item) => item.id === selectedItemId) ?? null,
-    [selectedItemId]
+    () => items.find((item) => item.id === selectedItemId) ?? null,
+    [items, selectedItemId]
   );
 
   const filteredItems = useMemo(
     () =>
-      filterDiscoveryItems(DEMO_ITEMS, {
+      filterDiscoveryItems(items, {
         query,
         category: activeCategory,
         onlySaved: activeSection === "saved",
         savedIds,
       }),
-    [query, activeCategory, activeSection, savedIds]
+    [items, query, activeCategory, activeSection, savedIds]
   );
 
   const relatedItems = useMemo(
-    () => (selectedItem ? getRelatedItems(selectedItem, DEMO_ITEMS, 8) : []),
-    [selectedItem]
+    () => (selectedItem ? getRelatedItems(selectedItem, items, 8) : []),
+    [selectedItem, items]
   );
 
   const handleSelectSection = (section: NavSection) => {
@@ -172,23 +209,47 @@ export function DiscoveryWorkspace() {
             </p>
           ) : null}
 
-          <MasonryFeed
-            items={filteredItems}
-            savedIds={savedIds}
-            emptyTitle={
-              activeSection === "saved"
-                ? "No saved discoveries yet"
-                : "No matching discoveries"
-            }
-            emptyDescription={
-              activeSection === "saved"
-                ? "Tap Save on any card in Discover to bookmark visual inspiration locally in this browser."
-                : "No local demo items matched your filter. Reset filters to view all 12 curated items."
-            }
-            onToggleSave={toggleSave}
-            onOpenDetail={handleOpenDetail}
-            onResetFilters={handleResetFilters}
-          />
+          {isLoading ? (
+            <div className="py-16 text-center text-sm text-[#92949B]">
+              Loading discoveries...
+            </div>
+          ) : feedError ? (
+            <div className="py-16 text-center">
+              <p className="text-sm text-red-400">{feedError}</p>
+              <p className="mt-2 text-xs text-[#92949B]">
+                Please check that the backend server is running.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLoading(true);
+                  setFeedError(null);
+                  setFeedRetryCount((count)=>count+1);
+                }}
+                className="mt-4 rounded-full bg-[#F5F5F3] px-5 py-2 text-sm font-medium text-[#111214] transition-opacity hover:opacity-80"
+              >
+                Retry
+              </button>
+            </div>
+          ) : (
+            <MasonryFeed
+              items={filteredItems}
+              savedIds={savedIds}
+              emptyTitle={
+                activeSection === "saved"
+                  ? "No saved discoveries yet"
+                  : "No matching discoveries"
+              }
+              emptyDescription={
+                activeSection === "saved"
+                  ? "Tap Save on any card in Discover to bookmark visual inspiration locally in this browser."
+                  : "No discoveries matched your filters.Reset filters to view all available items."
+              }
+              onToggleSave={toggleSave}
+              onOpenDetail={handleOpenDetail}
+              onResetFilters={handleResetFilters}
+            />
+          )}
         </div>
       )}
     </AppShell>

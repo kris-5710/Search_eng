@@ -38,7 +38,7 @@ export function ImageUploadButton({
         onClick={() => inputRef.current?.click()}
         title="Select image for local preview"
         aria-label="Select image for local preview"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] disabled:opacity-50"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] disabled:opacity-50"
       >
         <Camera className="h-[18px] w-[18px]" aria-hidden="true" />
       </button>

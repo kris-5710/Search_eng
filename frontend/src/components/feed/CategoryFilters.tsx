@@ -25,7 +25,7 @@ export function CategoryFilters({
             type="button"
             onClick={() => onSelectCategory(category)}
             aria-pressed={isActive}
-            className={`min-h-[40px] shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] ${
+            className={`min-h-[44px] shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] ${
               isActive
                 ? "bg-[#F5F5F3] text-[#111214]"
                 : "border border-[#303136] bg-[#17181B] text-[#92949B] hover:bg-[#292A30] hover:text-[#F5F5F3]"

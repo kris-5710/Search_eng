@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode , useEffect} from "react";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { NavSection } from "@/types/lens";
@@ -27,6 +27,19 @@ export function AppShell({
   onToggleProfile,
   children,
 }: AppShellProps) {
+   useEffect(() => {
+    if (!isProfileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onToggleProfile(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isProfileOpen, onToggleProfile]);
   return (
     <div className="min-h-screen bg-[#111214] text-[#F5F5F3]">
       <Sidebar
@@ -93,7 +106,7 @@ export function AppShell({
                 type="button"
                 onClick={() => onToggleProfile(false)}
                 aria-label="Close workspace panel"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

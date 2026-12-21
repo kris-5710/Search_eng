@@ -49,7 +49,7 @@ export function Header({
           type="button"
           onClick={onSelectSaved}
           aria-label={`View saved items (${savedCount})`}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#303136] bg-[#17181B] px-3.5 text-xs font-medium text-[#F5F5F3] transition-colors duration-150 hover:bg-[#292A30]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#303136] bg-[#17181B] px-3.5 text-xs font-medium text-[#F5F5F3] transition-colors duration-150 hover:bg-[#292A30]"
         >
           <Bookmark className="h-3.5 w-3.5 text-[#B9A4FF]" aria-hidden="true" />
           <span>{savedCount}</span>

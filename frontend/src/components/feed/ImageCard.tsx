@@ -53,7 +53,7 @@ export function ImageCard({
           }}
           aria-pressed={isSaved}
           aria-label={isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`}
-          className={`absolute top-2.5 right-2.5 flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium backdrop-blur-md transition-all duration-150 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] ${
+          className={`absolute top-2.5 right-2.5 flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium backdrop-blur-md transition-all duration-150 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF] ${
             isSaved
               ? "bg-[#B9A4FF] text-[#111214] opacity-100"
               : "bg-[#111214]/75 text-[#F5F5F3] opacity-100 hover:bg-[#292A30] lg:opacity-0 lg:group-hover:opacity-100"

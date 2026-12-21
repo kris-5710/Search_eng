@@ -50,7 +50,7 @@ export function SearchBar({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Search anything or upload an image..."
           aria-label="Search anything or upload an image"
-          className="min-h-[40px] w-full bg-transparent px-2 text-sm text-[#F5F5F3] placeholder:text-[#92949B] focus:outline-none sm:text-[15px]"
+          className="min-h-[44px] w-full bg-transparent px-2 text-sm text-[#F5F5F3] placeholder:text-[#92949B] focus:outline-none sm:text-[15px]"
         />
 
         {query ? (
@@ -58,7 +58,7 @@ export function SearchBar({
             type="button"
             onClick={() => onQueryChange("")}
             aria-label="Clear search query"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -69,7 +69,7 @@ export function SearchBar({
         <button
           type="submit"
           aria-label="Run local demo search"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#B9A4FF] text-[#111214] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B9A4FF] text-[#111214] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF]"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -104,7 +104,7 @@ export function SearchBar({
             type="button"
             onClick={onClearImage}
             aria-label="Remove selected preview image"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#92949B] transition-colors duration-150 hover:bg-[#292A30] hover:text-[#F5F5F3]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
