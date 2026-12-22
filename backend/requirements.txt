@@ -2,3 +2,5 @@
 uvicorn
 pytest
 httpx
+Pillow
+python-multipart

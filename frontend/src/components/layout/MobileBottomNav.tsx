@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, Compass, Search, User } from "lucide-react";
+import { Bookmark, Compass, FolderHeart, Globe, Search, User } from "lucide-react";
 import { NavSection } from "@/types/lens";
 
 interface MobileBottomNavProps {
@@ -8,6 +8,8 @@ interface MobileBottomNavProps {
   isProfileOpen: boolean;
   savedCount: number;
   onSelectDiscover: () => void;
+  onSelectWeb: () => void;
+  onSelectCollections: () => void;
   onFocusSearch: () => void;
   onSelectSaved: () => void;
   onOpenProfile: () => void;
@@ -18,11 +20,16 @@ export function MobileBottomNav({
   isProfileOpen,
   savedCount,
   onSelectDiscover,
+  onSelectWeb,
+  onSelectCollections,
   onFocusSearch,
   onSelectSaved,
   onOpenProfile,
 }: MobileBottomNavProps) {
   const isDiscover = activeSection === "discover" && !isProfileOpen;
+  const isWeb = activeSection === "web" && !isProfileOpen;
+  const isCollections =
+    activeSection === "collections" && !isProfileOpen;
   const isSaved = activeSection === "saved" && !isProfileOpen;
 
   return (
@@ -30,7 +37,7 @@ export function MobileBottomNav({
       aria-label="Mobile bottom navigation"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[#303136] bg-[#17181B]/95 backdrop-blur-md lg:hidden"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-4 px-2 py-1.5">
+      <div className="mx-auto grid max-w-lg grid-cols-6 px-1 py-1.5">
         <button
           type="button"
           onClick={onSelectDiscover}
@@ -50,6 +57,34 @@ export function MobileBottomNav({
         >
           <Search className="h-5 w-5" aria-hidden="true" />
           <span>Search</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onSelectWeb}
+          aria-current={isWeb ? "page" : undefined}
+          className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors duration-150 ${
+            isWeb
+              ? "text-[#B9A4FF]"
+              : "text-[#92949B] hover:text-[#F5F5F3]"
+          }`}
+        >
+          <Globe className="h-5 w-5" aria-hidden="true" />
+          <span>Web</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onSelectCollections}
+          aria-current={isCollections ? "page" : undefined}
+          className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors duration-150 ${
+            isCollections
+              ? "text-[#B9A4FF]"
+              : "text-[#92949B] hover:text-[#F5F5F3]"
+          }`}
+        >
+          <FolderHeart className="h-5 w-5" aria-hidden="true" />
+          <span>Boards</span>
         </button>
 
         <button

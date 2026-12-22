@@ -18,3 +18,12 @@ class DiscoveryItem(BaseModel):
 class DiscoveryFeedResponse(BaseModel):
     items: list[DiscoveryItem]
     total: int
+
+
+class VisualSearchResult(DiscoveryItem):
+    similarity: float = Field(ge=-1.0, le=1.0)
+
+
+class VisualSearchResponse(BaseModel):
+    items: list[VisualSearchResult]
+    total: int

@@ -13,6 +13,7 @@ interface MasonryFeedProps {
   onToggleSave: (id: string) => void;
   onOpenDetail: (item: DiscoveryItem) => void;
   onResetFilters?: () => void;
+  onAddToCollection?: (item: DiscoveryItem) => void;
 }
 
 const SKELETON_ASPECTS = [
@@ -35,6 +36,7 @@ export function MasonryFeed({
   onToggleSave,
   onOpenDetail,
   onResetFilters,
+  onAddToCollection,
 }: MasonryFeedProps) {
   if (isLoading) {
     return (
@@ -76,6 +78,7 @@ export function MasonryFeed({
           isSaved={savedIds.has(item.id)}
           onToggleSave={onToggleSave}
           onOpenDetail={onOpenDetail}
+          onAddToCollection={onAddToCollection}
         />
       ))}
     </section>

@@ -13,6 +13,7 @@ interface ImageDetailViewProps {
   onClose: () => void;
   onToggleSave: (id: string) => void;
   onOpenDetail: (item: DiscoveryItem) => void;
+  onAddToCollection?: (item: DiscoveryItem) => void;
 }
 
 export function ImageDetailView({
@@ -23,6 +24,7 @@ export function ImageDetailView({
   onClose,
   onToggleSave,
   onOpenDetail,
+  onAddToCollection,
 }: ImageDetailViewProps) {
   return (
     <section
@@ -143,6 +145,7 @@ export function ImageDetailView({
           savedIds={savedIds}
           onToggleSave={onToggleSave}
           onOpenDetail={onOpenDetail}
+          onAddToCollection={onAddToCollection}
         />
       </div>
     </section>

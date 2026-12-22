@@ -66,6 +66,7 @@ export function Header({
       {/* Unified SearchBar */}
       <SearchBar
         query={query}
+        activeSection={activeSection}
         onQueryChange={onQueryChange}
         onSubmitSearch={onSubmitSearch}
         uploadedPreview={uploadedPreview}

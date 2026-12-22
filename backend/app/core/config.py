@@ -25,6 +25,15 @@ class Settings:
         if origin.strip()
     ]
 
+    try:
+        DISCOVERY_CACHE_TTL_SECONDS = int(
+            os.getenv("DISCOVERY_CACHE_TTL_SECONDS", "86400")
+        )
+        if not 300 <= DISCOVERY_CACHE_TTL_SECONDS <= 604800:
+            DISCOVERY_CACHE_TTL_SECONDS = 86400
+    except (TypeError, ValueError):
+        DISCOVERY_CACHE_TTL_SECONDS = 86400
+
     DATABASE_URL = os.getenv(
         "DATABASE_URL",
         "sqlite:///../data/db/lens.db",

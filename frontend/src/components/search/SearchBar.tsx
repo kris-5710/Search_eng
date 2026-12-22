@@ -8,6 +8,7 @@ import { UploadedPreview } from "@/types/lens";
 
 interface SearchBarProps {
   query: string;
+  activeSection?: "discover" | "visual" | "web" | "social" | "collections" | "saved";
   onQueryChange: (value: string) => void;
   onSubmitSearch: () => void;
   uploadedPreview: UploadedPreview | null;
@@ -18,6 +19,7 @@ interface SearchBarProps {
 
 export function SearchBar({
   query,
+  activeSection = "discover",
   onQueryChange,
   onSubmitSearch,
   uploadedPreview,
@@ -48,8 +50,16 @@ export function SearchBar({
           type="search"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search anything or upload an image..."
-          aria-label="Search anything or upload an image"
+          placeholder={
+            activeSection === "web"
+              ? "Search the public internet..."
+              : "Search anything or upload an image..."
+          }
+          aria-label={
+            activeSection === "web"
+              ? "Search Wikimedia Commons, Wikipedia and Wikidata"
+              : "Search anything or upload an image"
+          }
           className="min-h-[44px] w-full bg-transparent px-2 text-sm text-[#F5F5F3] placeholder:text-[#92949B] focus:outline-none sm:text-[15px]"
         />
 
@@ -68,7 +78,11 @@ export function SearchBar({
 
         <button
           type="submit"
-          aria-label="Run local demo search"
+          aria-label={
+            activeSection === "web"
+              ? "Run internet discovery search"
+              : "Run local demo search"
+          }
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B9A4FF] text-[#111214] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B9A4FF]"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -96,7 +110,7 @@ export function SearchBar({
                 {uploadedPreview.name}
               </p>
               <p className="text-[11px] text-[#92949B]">
-                Local frontend preview only — visual similarity search is planned for Phase 6.
+                Visual search image
               </p>
             </div>
           </div>

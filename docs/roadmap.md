@@ -73,6 +73,9 @@ Each phase produces a working, testable slice of the system. No phase begins unt
 
 ## Phase 6: Open-Source Visual Similarity Search
 - **Approval Gate**: Request explicit user approval before installing ML runtime dependencies (e.g., `onnxruntime` / `pillow` / `numpy`) or downloading a lightweight open-source model.
+- **Milestone 4.1 Foundation**: The local index must use a deterministic, dependency-light histogram/edge extractor first. Store checksummed vectors in SQLite behind a replaceable `VisualFeatureExtractor` interface; defer pretrained model downloads until the baseline is measured.
+- **Portability**: Six SVG demo assets have pre-rasterized PNG counterparts for backend indexing. The original SVG files remain for frontend rendering; the backend indexes only JPEG and PNG files and has no Cairo/native graphics runtime dependency.
+- **Milestone 4.2 Visual Search API**: Accept in-memory JPEG, PNG and supported WebP uploads, validate MIME and decoded format, compare normalized histogram/edge vectors with SQLite records using cosine similarity, and return ranked discovery items.
 - **Backend**:
   - Embedding generator with lazy model loading and memory cap safeguards.
   - Vector similarity adapter (in-process exact search first; clean interface for future `pgvector`/HNSW migration).

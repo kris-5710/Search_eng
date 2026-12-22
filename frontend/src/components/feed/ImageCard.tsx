@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Bookmark } from "lucide-react";
+import { Bookmark, FolderPlus } from "lucide-react";
 import { DiscoveryItem } from "@/types/lens";
 
 interface ImageCardProps {
@@ -9,6 +9,7 @@ interface ImageCardProps {
   isSaved: boolean;
   onToggleSave: (id: string) => void;
   onOpenDetail: (item: DiscoveryItem) => void;
+  onAddToCollection?: (item: DiscoveryItem) => void;
 }
 
 export function ImageCard({
@@ -16,6 +17,7 @@ export function ImageCard({
   isSaved,
   onToggleSave,
   onOpenDetail,
+  onAddToCollection,
 }: ImageCardProps) {
   return (
     <article className="lens-masonry-item group">
@@ -42,6 +44,18 @@ export function ImageCard({
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111214]/45 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             />
           </div>
+
+          {onAddToCollection ? (
+            <button
+              type="button"
+              onClick={() => onAddToCollection(item)}
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#303136] bg-[#17181B] text-xs font-medium text-[#92949B] hover:text-[#F5F5F3]"
+              aria-label={`Add ${item.title} to a collection`}
+            >
+              <FolderPlus className="h-4 w-4" aria-hidden="true" />
+              Add to collection
+            </button>
+          ) : null}
         </button>
 
         {/* Save control: always reachable on touch devices, hover-revealed on desktop unless already saved */}

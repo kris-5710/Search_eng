@@ -13,6 +13,8 @@ interface AppShellProps {
   onSelectSection: (section: NavSection) => void;
   onSelectRecentSearch: (term: string) => void;
   onFocusSearch: () => void;
+  onSelectWeb?: () => void;
+  onSelectCollections?: () => void;
   onToggleProfile: (open: boolean) => void;
   children: ReactNode;
 }
@@ -24,6 +26,8 @@ export function AppShell({
   onSelectSection,
   onSelectRecentSearch,
   onFocusSearch,
+  onSelectWeb = () => {},
+  onSelectCollections = () => {},
   onToggleProfile,
   children,
 }: AppShellProps) {
@@ -63,6 +67,14 @@ export function AppShell({
         onSelectDiscover={() => {
           onToggleProfile(false);
           onSelectSection("discover");
+        }}
+        onSelectWeb={() => {
+          onToggleProfile(false);
+          onSelectWeb();
+        }}
+        onSelectCollections={() => {
+          onToggleProfile(false);
+          onSelectCollections();
         }}
         onFocusSearch={() => {
           onToggleProfile(false);
